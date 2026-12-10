@@ -123,7 +123,7 @@ footer{padding:28px 0;color:var(--mut);font-size:14px;border-top:1px solid var(-
 <div class="cta"><a class="btn p" href="#contact" data-t="cta1"></a><a class="btn g" href="#work" data-t="cta2"></a></div>
 <div class="figs">
 <div class="fig"><b data-n="15" data-pre="$" data-suf="M">$15M+</b><span data-t="f1"></span></div>
-<div class="fig"><b data-n="1000" data-pre="R$" data-suf="M">R$1B</b><span data-t="f2"></span></div>
+<div class="fig"><b data-n="1" data-dec="1" data-pre="R$" data-suf="B">R$1B</b><span data-t="f2"></span></div>
 <div class="fig"><b data-n="12">12+</b><span data-t="f3"></span></div>
 </div></div>
 <div class="fan" aria-hidden="false">
@@ -309,10 +309,10 @@ document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{
 render();applyFilter();
 /* hero count-up; final text stays in the HTML for no-JS and reduced motion */
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll(".fig b[data-n]").forEach(b=>{
- const end=b.textContent,n=+b.dataset.n,pre=b.dataset.pre||"",suf=b.dataset.suf||"",t0=performance.now(),d=1800;
+ const end=b.textContent,n=+b.dataset.n,pre=b.dataset.pre||"",suf=b.dataset.suf||"",dec=+(b.dataset.dec||0),t0=performance.now(),d=900;
  b.setAttribute("aria-label",end);
- const step=t=>{const k=Math.min((t-t0)/d,1);b.textContent=k<1?pre+Math.round(n*(1-Math.pow(1-k,3)))+suf:end;if(k<1)requestAnimationFrame(step)};
- b.textContent=pre+"0"+suf;requestAnimationFrame(step);
+ const step=t=>{const k=Math.min((t-t0)/d,1);b.textContent=k<1?pre+(n*(1-Math.pow(1-k,3))).toFixed(dec)+suf:end;if(k<1)requestAnimationFrame(step)};
+ b.textContent=pre+(0).toFixed(dec)+suf;requestAnimationFrame(step);
 });
 }
 </script>
